@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>401k Calculator USA 2025 | Retirement Savings and Employer Match Tool</title>
+  <meta name="description" content="Free 401k calculator for 2025. Calculate retirement savings, employer match, Traditional vs Roth comparison, compound growth, and monthly retirement income using 2025 IRS limits." />
+  <meta name="keywords" content="401k calculator 2025, retirement savings calculator, employer match calculator, traditional vs roth 401k, IRS contribution limits 2025, compound growth retirement" />
+  <meta name="author" content="DarnOsint" />
+  <meta property="og:title" content="401k Calculator USA 2025 | Retirement Savings and Employer Match Tool" />
+  <meta property="og:description" content="Free 401k retirement calculator with 2025 IRS limits, employer match modeling, Traditional vs Roth, and year-by-year projections." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://DarnOsint.github.io/us-401k-calculator" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📈</span>
+        <div>
+          <h1>401k Calculator <span class="year-badge">2025</span></h1>
+          <p class="tagline">Retirement Savings &amp; Employer Match Tool — USA</p>
+        </div>
+      </div>
+      <a class="donate-btn" href="https://github.com/DarnOsint/us-401k-calculator" target="_blank" rel="noopener">
+        ⭐ Star on GitHub
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- DONATE BANNER -->
+    <div class="donate-banner">
+      <span>💖 <strong>This tool is 100% free.</strong> Support it with a small donation:</span>
+      <span class="crypto">
+        <strong>BTC:</strong>
+        <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code>
+      </span>
+      <span class="crypto">
+        <strong>SOL:</strong>
+        <code>DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+      </span>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: INPUTS -->
+      <section class="card inputs-card">
+        <h2 class="section-title">Your Information</h2>
+
+        <!-- 401k Type Toggle -->
+        <div class="toggle-group">
+          <label class="toggle-label">401(k) Type</label>
+          <div class="toggle-buttons" role="group" aria-label="401k type">
+            <button class="toggle-btn active" id="btn-traditional" onclick="setType('traditional')">
+              Traditional<br /><small>Pre-tax contributions</small>
+            </button>
+            <button class="toggle-btn" id="btn-roth" onclick="setType('roth')">
+              Roth<br /><small>Post-tax contributions</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <!-- Age -->
+          <div class="field">
+            <label for="currentAge">Current Age</label>
+            <div class="input-wrap">
+              <input type="number" id="currentAge" value="30" min="18" max="72" step="1" />
+              <span class="unit">yrs</span>
+            </div>
+            <div class="hint" id="age-hint"></div>
+          </div>
+
+          <!-- Retirement Age -->
+          <div class="field">
+            <label for="retirementAge">Retirement Age</label>
+            <div class="input-wrap">
+              <input type="number" id="retirementAge" value="65" min="55" max="80" step="1" />
+              <span class="unit">yrs</span>
+            </div>
+          </div>
+
+          <!-- Annual Salary -->
+          <div class="field full-width">
+            <label for="salary">Annual Salary (Gross)</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input type="number" id="salary" value="85000" min="1000" max="999999" step="1000" />
+            </div>
+          </div>
+
+          <!-- Employee Contribution -->
+          <div class="field">
+            <label for="empContrib">Your Contribution</label>
+            <div class="input-wrap">
+              <input type="number" id="empContrib" value="6" min="0" max="100" step="0.5" />
+              <span class="unit">% of salary</span>
+            </div>
+            <div class="hint" id="contrib-limit-hint"></div>
+          </div>
+
+          <!-- Current Balance -->
+          <div class="field">
+            <label for="currentBalance">Current 401k Balance</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input type="number" id="currentBalance" value="15000" min="0" max="9999999" step="500" />
+            </div>
+          </div>
+
+          <!-- Employer Match % -->
+          <div class="field">
+            <label for="matchPercent">Employer Match Rate</label>
+            <div class="input-wrap">
+              <input type="number" id="matchPercent" value="100" min="0" max="200" step="25" />
+              <span class="unit">%</span>
+            </div>
+            <div class="hint">e.g. 100% = dollar-for-dollar match</div>
+          </div>
+
+          <!-- Employer Match Up To -->
+          <div class="field">
+            <label for="matchUpTo">Match Up To (% of Salary)</label>
+            <div class="input-wrap">
+              <input type="number" id="matchUpTo" value="6" min="0" max="25" step="0.5" />
+              <span class="unit">% of salary</span>
+            </div>
+            <div class="hint">Common: 3–6% of salary</div>
+          </div>
+
+          <!-- Expected Return -->
+          <div class="field">
+            <label for="returnRate">Expected Annual Return</label>
+            <div class="input-wrap">
+              <input type="number" id="returnRate" value="7" min="0.1" max="20" step="0.5" />
+              <span class="unit">%</span>
+            </div>
+            <div class="hint">Historical S&amp;P 500 avg ≈ 7–10%</div>
+          </div>
+
+          <!-- Tax Rate (for Traditional) -->
+          <div class="field" id="taxRateField">
+            <label for="taxRate">Current Marginal Tax Rate</label>
+            <div class="input-wrap">
+              <input type="number" id="taxRate" value="22" min="0" max="50" step="1" />
+              <span class="unit">%</span>
+            </div>
+            <div class="hint">Used to estimate tax savings</div>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calculate()">Calculate My Retirement</button>
+      </section>
+
+      <!-- RIGHT: RESULTS -->
+      <section class="card results-card" id="results-card">
+        <h2 class="section-title">Results <span class="type-badge" id="type-badge">Traditional</span></h2>
+
+        <!-- Alert area -->
+        <div id="alerts"></div>
+
+        <!-- Summary tiles -->
+        <div class="tiles">
+          <div class="tile tile-green">
+            <div class="tile-label">Your Annual Contribution</div>
+            <div class="tile-value" id="res-emp-contrib">—</div>
+          </div>
+          <div class="tile tile-blue">
+            <div class="tile-label">Employer Match (Free Money!)</div>
+            <div class="tile-value" id="res-employer-match">—</div>
+          </div>
+          <div class="tile tile-purple">
+            <div class="tile-label">Total Annual Savings</div>
+            <div class="tile-value" id="res-total-annual">—</div>
+          </div>
+          <div class="tile tile-gold">
+            <div class="tile-label">Projected Balance at Retirement</div>
+            <div class="tile-value tile-value-lg" id="res-projected">—</div>
+          </div>
+          <div class="tile tile-teal">
+            <div class="tile-label">Est. Monthly Retirement Income</div>
+            <div class="tile-value" id="res-monthly">—</div>
+            <div class="tile-sub">Based on 4% safe withdrawal rule</div>
+          </div>
+          <div class="tile tile-orange" id="tile-tax">
+            <div class="tile-label" id="tax-label">Annual Tax Savings (Traditional)</div>
+            <div class="tile-value" id="res-tax">—</div>
+            <div class="tile-sub" id="tax-sub">Pre-tax contributions reduce your taxable income</div>
+          </div>
+        </div>
+
+        <!-- Traditional vs Roth Comparison -->
+        <div class="comparison-block" id="comparison-block" style="display:none;">
+          <h3 class="block-title">Traditional vs. Roth Comparison</h3>
+          <div class="comparison-grid">
+            <div class="comp-col comp-trad">
+              <div class="comp-header">Traditional 401k</div>
+              <div class="comp-row"><span>Contribution Tax</span><span class="comp-val">Pre-tax (now)</span></div>
+              <div class="comp-row"><span>Withdrawal Tax</span><span class="comp-val">Taxed in retirement</span></div>
+              <div class="comp-row"><span>Tax Benefit Now</span><span class="comp-val comp-green" id="comp-trad-tax-now">—</span></div>
+              <div class="comp-row"><span>Projected Balance</span><span class="comp-val" id="comp-trad-balance">—</span></div>
+              <div class="comp-row"><span>After-Tax Monthly</span><span class="comp-val" id="comp-trad-monthly">—</span></div>
+              <div class="comp-row"><span>RMD Required at 73</span><span class="comp-val comp-warn">Yes</span></div>
+            </div>
+            <div class="comp-col comp-roth">
+              <div class="comp-header">Roth 401k</div>
+              <div class="comp-row"><span>Contribution Tax</span><span class="comp-val">Post-tax (now)</span></div>
+              <div class="comp-row"><span>Withdrawal Tax</span><span class="comp-val">Tax-free in retirement</span></div>
+              <div class="comp-row"><span>Tax Benefit Now</span><span class="comp-val comp-warn">$0</span></div>
+              <div class="comp-row"><span>Projected Balance</span><span class="comp-val" id="comp-roth-balance">—</span></div>
+              <div class="comp-row"><span>After-Tax Monthly</span><span class="comp-val comp-green" id="comp-roth-monthly">—</span></div>
+              <div class="comp-row"><span>RMD Required at 73</span><span class="comp-val comp-green">No (SECURE 2.0)</span></div>
+            </div>
+          </div>
+          <p class="comp-note" id="comp-recommendation"></p>
+        </div>
+
+        <!-- Social Security Milestones -->
+        <div class="ss-block" id="ss-block" style="display:none;">
+          <h3 class="block-title">Social Security Milestones</h3>
+          <div class="ss-grid">
+            <div class="ss-item">
+              <div class="ss-age">62</div>
+              <div class="ss-desc">Earliest eligibility — benefits reduced up to <strong>30%</strong></div>
+            </div>
+            <div class="ss-item ss-full">
+              <div class="ss-age">67</div>
+              <div class="ss-desc">Full Retirement Age (born 1960+) — <strong>100% of benefit</strong></div>
+            </div>
+            <div class="ss-item">
+              <div class="ss-age">70</div>
+              <div class="ss-desc">Maximum benefit — <strong>+24% delayed credits</strong> vs. age 67</div>
+            </div>
+          </div>
+          <p class="ss-note">Social Security income supplements — not replaces — 401(k) savings. Estimate your benefit at <a href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener">ssa.gov</a>.</p>
+        </div>
+
+        <!-- Growth Chart -->
+        <div class="chart-block" id="chart-block" style="display:none;">
+          <h3 class="block-title">Balance Growth Over Time</h3>
+          <canvas id="growthChart"></canvas>
+          <div class="chart-legend">
+            <span class="legend-dot dot-balance"></span> Projected Balance
+            <span class="legend-dot dot-contributions" style="margin-left:16px;"></span> Total Contributions
+          </div>
+        </div>
+
+        <!-- Year-by-year table -->
+        <div class="table-block" id="table-block" style="display:none;">
+          <h3 class="block-title">Year-by-Year Projection</h3>
+          <div class="table-wrap">
+            <table id="yearTable">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Age</th>
+                  <th>Your Contrib.</th>
+                  <th>Employer Match</th>
+                  <th>Growth</th>
+                  <th>Balance</th>
+                </tr>
+              </thead>
+              <tbody id="yearTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>
+        <strong>401k Calculator USA 2025</strong> — Built by
+        <a href="https://github.com/DarnOsint" target="_blank" rel="noopener">DarnOsint</a> |
+        <a href="https://DarnOsint.github.io/us-401k-calculator" target="_blank" rel="noopener">Live Tool</a> |
+        <a href="https://github.com/DarnOsint/us-401k-calculator" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-disclaimer">
+        This calculator is for educational purposes only. It does not constitute financial advice.
+        Consult a qualified financial advisor before making retirement planning decisions.
+        IRS limits are for tax year 2025 and subject to annual adjustment.
+      </p>
+      <p class="footer-donate">
+        💖 Support this free tool:
+        <strong>BTC</strong> <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code> |
+        <strong>SOL</strong> <code>DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
